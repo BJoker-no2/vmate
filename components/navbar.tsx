@@ -75,11 +75,22 @@ export function Navbar() {
             Upgrade
           </button>
 
-          <button className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-foreground transition-colors hover:bg-secondary/80">
+          <Link
+            href="/login"
+            className="hidden items-center justify-center rounded-xl border border-border bg-secondary px-4 py-2 text-sm font-medium text-foreground transition-colors hover:bg-secondary/80 md:flex"
+          >
+            Login
+          </Link>
+
+          <Link
+            href="/account"
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border bg-secondary text-foreground transition-colors hover:bg-secondary/80"
+            aria-label="Account"
+          >
             <div className="h-5 w-5 rounded-full bg-primary/30 text-[10px] font-bold leading-5 text-primary">
               V
             </div>
-          </button>
+          </Link>
 
           {/* Mobile Menu Toggle */}
           <button
@@ -110,6 +121,20 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <Link
+              href="/login"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Login
+            </Link>
+            <Link
+              href="/account"
+              className="rounded-lg px-3 py-2.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+              onClick={() => setMobileMenuOpen(false)}
+            >
+              Account
+            </Link>
           </nav>
           <div className="mt-3 flex items-center gap-2 rounded-xl border border-border bg-secondary/50 px-3 py-2">
             <Search className="h-4 w-4 text-muted-foreground" />
